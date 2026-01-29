@@ -1,0 +1,108 @@
+/* --- 1. Global Reset & Variables --- */
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Color Palette matching Hero & About sections */
+  --bg-dark: #050505;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --accent-blue: #2563eb;
+  --accent-light: #60a5fa;
+  --text-main: #ffffff;
+  --text-muted: #9ca3af;
+
+  color-scheme: dark;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- 2. Correcting the "Gap" and Centering Issues --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  /* Removes the flex centering from the default Vite template */
+  display: block; 
+  overflow-x: hidden; /* Prevents horizontal scroll slivers */
+  scroll-behavior: smooth;
+}
+
+/* Ensure React's root container expands to full width */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- 3. Base Typography --- */
+h1, h2, h3, h4 {
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.3s ease;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+/* --- 4. Global Components (Buttons) --- */
+button {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Standard Utility Classes */
+.blue-text {
+  color: var(--accent-light);
+}
+
+.blue-gradient-text {
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --- 5. Fix for Sticky Navbar Overlap --- */
+section {
+  /* This prevents the fixed navbar from covering the top of sections when clicking nav links */
+  scroll-margin-top: 80px; 
+}
+
+/* --- 6. Scrollbar Styling (Optional - for that Tech look) --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-blue);
+}
+html {
+  scroll-behavior: smooth;
+}
